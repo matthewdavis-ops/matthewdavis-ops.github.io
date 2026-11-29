@@ -57,7 +57,7 @@
 	</tr>
 	<tr>
 		<td>
-			<a href="startscreenmusic.mp3" target="_blank" rel="noopener"><img data-hover="images/ON-OFFUP.gif" src="images/ON-OFFdown.gif" width="241" height="44" alt="Sound on: play the Dat Mavis theme (opens in a new tab)"></a></td>
+			<a href="startscreenmusic.mp3" id="dm-sound" role="button" aria-pressed="false" aria-label="Sound: theme music. Off. Click to turn on."><img src="images/ON-OFFdown.gif" width="241" height="44" alt=""></a></td>
 		<td>
 			<img src="images/spacer.gif" width="1" height="44" alt=""></td>
 	</tr>
@@ -90,6 +90,39 @@
 </div>
 <script>var DM_BASE = '';</script>
 <script src="datmavis.js"></script>
+<script>
+/* Sound Select: the Dat Mavis theme plays right here on the Start Screen.
+   Like a title screen: the arrow follows the pointer between ON and OFF, a click
+   chooses. Starts on OFF; nothing plays until someone picks ON (browsers allow
+   sound after a click). Loops while ON; stops when they leave. No saved setting. */
+(function () {
+  var a = document.getElementById('dm-sound'); if (!a) return;
+  var img = a.querySelector('img'), OFF = 'images/ON-OFFdown.gif', ON = 'images/ON-OFFUP.gif';
+  var music = new Audio('startscreenmusic.mp3'); music.loop = true; music.preload = 'none';
+  var on = false;
+  function show(v) { img.src = v ? ON : OFF; }
+  function set(v) {
+    on = v; show(v);
+    a.setAttribute('aria-pressed', v ? 'true' : 'false');
+    a.setAttribute('aria-label', 'Sound: theme music. ' + (v ? 'On. Click to turn off.' : 'Off. Click to turn on.'));
+    if (v) { var p = music.play(); if (p && p.catch) p.catch(function () { set(false); }); }
+    else { music.pause(); music.currentTime = 0; }
+  }
+  function upper(e) { var r = img.getBoundingClientRect(); return (e.clientY - r.top) < r.height / 2; }
+  var touch = false;   /* on a phone the two lines are ~8px tall: any tap flips it */
+  a.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; });
+  new Image().src = ON;
+  a.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') show(upper(e)); });
+  a.addEventListener('pointerleave', function () { show(on); });
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    set(e.detail === 0 || touch ? !on : upper(e));   /* keyboard or tap toggles; a mouse click picks the line it lands on */
+  });
+  a.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); set(!on); } });
+  window.addEventListener('pagehide', function () { if (on) set(false); });
+  window.addEventListener('pageshow', function () { show(on); });
+})();
+</script>
 <script data-goatcounter="https://matthewdavis.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
