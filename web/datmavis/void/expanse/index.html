@@ -97,9 +97,9 @@
 		<td>
 			<img src="images/Audio.gif" width="69" height="28" alt=""></td>
 		<td>
-			<a href="expanse.mp3" target="_blank" rel="noopener"><img data-hover="images/OnUP.gif" src="images/Ondown.gif" width="40" height="28" alt="Audio on: opens in a new window with music player"></a></td>
+			<a href="expanse.mp3" target="_blank" id="dm-void-on"><img data-hover="images/OnUP.gif" src="images/Ondown.gif" width="40" height="28" alt="Audio on: background music plays in its own tab, so it keeps going while you explore"></a></td>
 		<td>
-			<img data-hover="images/OffUP.gif" src="images/Offdown.gif" width="50" height="28" alt="Audio off"></td>
+			<a href="#" id="dm-void-off" role="button"><img data-hover="images/OffUP.gif" src="images/Offdown.gif" width="50" height="28" alt="Audio off: stops the music (closes its tab)"></a></td>
 		<td>
 			<img src="images/AudioRIGHT.gif" width="64" height="28" alt=""></td>
 		<td>
@@ -116,6 +116,39 @@
 </div>
 <script>var DM_BASE = '../../';</script>
 <script src="../../datmavis.js"></script>
+<script>
+/* The Void's background music lives in its own tab on purpose: it's meant to keep
+   playing while people wander off into the Journal's photo albums, and a page
+   can't carry sound across pages. On opens it once (a second On reuses the same
+   tab instead of stacking another); Off closes that tab from here, even after
+   the visitor has been elsewhere and come back. Without script, On still opens
+   the MP3 in a new tab. */
+(function () {
+  var on = document.getElementById('dm-void-on'), off = document.getElementById('dm-void-off');
+  if (!on || !off) return;
+  var NAME = 'dmvoid', KEY = 'dm-void-music';
+  function mark(v) { try { if (v) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch (e) {} }
+  function marked() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  on.addEventListener('click', function (e) {
+    e.preventDefault();
+    var w = marked() ? window.open('', NAME) : null, playing = false;
+    if (w) {
+      try { playing = w.location.href.indexOf('expanse.mp3') > -1; } catch (x) {}
+      if (playing) w.focus(); else w.location.href = on.href;
+    } else {
+      w = window.open(on.href, NAME);
+    }
+    if (w) mark(true);
+  });
+  off.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (!marked()) return;               /* nothing of ours is playing */
+    mark(false);
+    var w = window.open('', NAME);
+    if (w) w.close();
+  });
+})();
+</script>
 <script data-goatcounter="https://matthewdavis.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
