@@ -38,6 +38,17 @@
   .what .fn:first-of-type { margin-top: 2px; }
   @media print { .what .fn { font-size: 8.5pt; margin: 7px 0 -1px; } }
 
+  /* Core Competencies sits between the title and the current role, so it is
+     set tight: closer to the title above, closer to the first entry below,
+     and less air inside the grid. Scoped to .comps; the shared .cols/.colgroup
+     rules (Academic Record) are untouched. .comps .colgroup ul is (0,2,1) and
+     outranks the sheet's .colgroup ul (0,1,1). */
+  .comps { gap: 8px; margin-top: -12px; margin-bottom: -16px; }
+  .comps .cols { gap: 12px 30px; }
+  .comps .colgroup { gap: 4px; }
+  .comps .colgroup ul { gap: 2px; }
+  @media print { .comps { margin-top: 0; margin-bottom: 0; } }
+
   /* Spot illustrations: the character beside the entry he is about, floated
      RIGHT so every title keeps its left edge on the timeline. Floats
      do not work inside a flex column, so an entry carrying one switches its
@@ -108,7 +119,7 @@
     <h1 class="name">Career History</h1>
   </header>
 
-  <section>
+  <section class="comps">
     <h2 class="sec-head">Core Competencies</h2>
     <div class="cols">
 
@@ -349,40 +360,6 @@
       </div>
     </div>
 
-  </section>
-
-  <section>
-    <h2 class="sec-head">Certifications</h2>
-    <div class="stack">
-      <div class="item">
-        <span class="tag">2026</span>
-        <div class="item-body"><b>Procedure Coding: Using the ICD-10-PCS</b> — <span>CMS Medicare Learning Network, course completion. Completed December 1, 2026.</span></div>
-      </div>
-      <div class="item">
-        <span class="tag">2026</span>
-        <div class="item-body"><b>Medicare Billing: CMS-1450 &amp; 837I</b> — <span>CMS Medicare Learning Network, course completion. Completed November 30, 2026.</span></div>
-      </div>
-      <div class="item">
-        <span class="tag">2026</span>
-        <div class="item-body"><b>Diagnosis Coding: Using the ICD-10-CM</b> — <span>CMS Medicare Learning Network, course completion. Completed November 19, 2026.</span></div>
-      </div>
-      <div class="item">
-        <span class="tag">2026</span>
-        <div class="item-body"><b>Combating Medicare Parts C &amp; D Fraud, Waste &amp; Abuse</b> — <span>CMS Medicare Learning Network, course completion. Completed November 19, 2026.</span></div>
-      </div>
-      <div class="item">
-        <span class="tag">2020</span>
-        <div class="item-body"><b>Adobe Certified Associate</b> — Visual Design using Adobe Photoshop. <span>Completed July 31, 2020. Verifiable through Certiport.</span></div>
-      </div>
-      <div class="item">
-        <span class="tag">2018</span>
-        <div class="item-body"><b>Heat Treat Lab Technician, Tier Two Certification</b> — <span>Meritor, Inc.</span></div>
-      </div>
-      <div class="item">
-        <span class="tag">2009</span>
-        <div class="item-body"><b>Laser Alignment Certification</b></div>
-      </div>
-    </div>
   </section>
 
   <footer>
