@@ -54,10 +54,11 @@
 <link rel="stylesheet" href="style.css">
 <style>
   /* Landing page only. The design system lives in style.css.
-     This page is the front door, kept short on purpose: what I can do, where
-     I fit, and the education in four lines. No workspace room here, so the
-     pitch is on the first screen, phones included. The full story lives on
-     profile.html; every other page is one tab away in the nav. */
+     This page is the front door: what I can do, where I fit, then the
+     receipts — education in four lines, awards, certifications. No
+     workspace room here, so the pitch is on the first screen, phones
+     included. The full story lives on profile.html; every other page is
+     one tab away in the nav. */
 
   /* density */
   .wrap { padding-block: 40px 60px; gap: 36px; }
@@ -73,10 +74,13 @@
   .cando li { font-size: 17px; line-height: 1.6; }
   .cando li + li { margin-top: 6px; }
 
-  /* Education: the four credentials as one titles list, degree / school / year,
-     the same pattern as Certifications on the profile. .titles li is ink-2;
-     the degree in bold is full ink. */
+  /* Education and Certifications: titles lists, name / issuer / year.
+     .titles li is ink-2; the name in bold is full ink. Certifications are
+     grouped by issuer, groups ordered by their newest year, newest first
+     inside each group. A group head after a list gets extra air so it reads
+     as the start of the next group, not the end of the last one. */
   .titles li b { color: var(--ink); font-weight: 600; }
+  .titles + .group-head { margin-top: 8px; }
 
   @media print {
     .wrap { gap: 15px; }
@@ -91,6 +95,8 @@
        links again and the email the contact strip already prints. */
     footer { display: none; }
     .sec-head { font-size: 10.5pt; }
+    .stack { gap: 7px; }
+    .titles + .group-head { margin-top: 4px; }
   }
 
   /* Where I fit: the standing figure floats beside the section inside the
@@ -181,6 +187,55 @@
       <li><b>B.S., Management Information Systems</b>, Concordia University Chicago <span class="meta">2019</span></li>
       <li><b>A.A.S., Industrial Technology</b>, Northeast State Community College <span class="meta">2016</span></li>
       <li><b>Diploma, Maintenance / Millwright Mechanic</b>, Tennessee Technology Center <span class="meta">2009</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="sec-head">Awards &amp; Recognition</h2>
+    <div class="stack">
+      <div class="item">
+        <span class="tag top">Platinum</span>
+        <div class="item-body"><b>MarCom Awards 2025</b> — “Compliant Documentation Is Storytelling,” Creativity / Writing, Blog Single Post. <span>Platinum is the program’s top award — scored 90–100 and earned by roughly 15 percent of entries, in a field of more than 6,000 from the United States, Canada, and 41 other countries.</span></div>
+      </div>
+      <div class="item">
+        <span class="tag">Gold</span>
+        <div class="item-body"><b>MarCom Awards 2025</b> — Shared Health Services Blog, “From CEO to CNA and Beyond,” Creativity / Writing, Blog Overall.</div>
+      </div>
+      <div class="item">
+        <span class="tag">Gold</span>
+        <div class="item-body"><b>Healthcare Digital Marketing Awards 2025</b> — Wound Care Support Website, Physician / Provider Website.</div>
+      </div>
+      <div class="item">
+        <span class="tag">Merit</span>
+        <div class="item-body"><b>Digital Health Awards, Fall 2025</b> — Wound Care Support Website, Web-based Digital Health. <span>Shared with Nathan Mink, Director of Data Systems &amp; Informatics.</span></div>
+      </div>
+      <div class="item">
+        <span class="tag">Honorable</span>
+        <div class="item-body"><b>MarCom Awards 2025</b> — Wound Care Support Website, Website / Medical.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-head">Certifications</h2>
+    <h3 class="group-head">CMS · Medicare Learning Network · Course completions</h3>
+    <ul class="titles">
+      <li><b>Procedure Coding: Using the ICD-10-PCS</b> <span class="meta">2026</span></li>
+      <li><b>Medicare Billing: CMS-1450 &amp; 837I</b> <span class="meta">2026</span></li>
+      <li><b>Diagnosis Coding: Using the ICD-10-CM</b> <span class="meta">2026</span></li>
+      <li><b>Combating Medicare Parts C &amp; D Fraud, Waste &amp; Abuse</b> <span class="meta">2026</span></li>
+    </ul>
+    <h3 class="group-head">Adobe</h3>
+    <ul class="titles">
+      <li><b>Adobe Certified Associate</b>, Visual Design <span class="meta">2020</span></li>
+    </ul>
+    <h3 class="group-head">Meritor</h3>
+    <ul class="titles">
+      <li><b>Heat Treat Lab Technician, Tier Two</b> <span class="meta">2018</span></li>
+    </ul>
+    <h3 class="group-head">Tennessee Technology Center</h3>
+    <ul class="titles">
+      <li><b>Laser Alignment Certification</b> <span class="meta">2009</span></li>
     </ul>
   </section>
 
