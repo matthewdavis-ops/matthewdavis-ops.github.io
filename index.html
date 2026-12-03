@@ -76,8 +76,11 @@
 
   /* Education and Certifications: titles lists, name / issuer / year.
      .titles li is ink-2; the name in bold is full ink. Certifications are
-     grouped by issuer, groups ordered by their newest year, newest first
-     inside each group. Each group is one block, so its head sits on its own
+     grouped by issuer, groups ordered by their newest year. Inside a group
+     the order is MD's, by importance to the target roles, with like next to
+     like: billing, compliance, the coding pair, the appeals pair (Dec 3).
+     Not by date: every CMS line reads 2026, so date order is invisible.
+     Each group is one block, so its head sits on its own
      list and the section gap separates one group from the next. */
   .titles li b { color: var(--ink); font-weight: 600; }
   .cert-group { display: flex; flex-direction: column; gap: 4px; }
@@ -222,11 +225,12 @@
     <div class="cert-group">
       <h3 class="group-head">CMS · Medicare Learning Network · Course completions</h3>
       <ul class="titles">
-        <li><b>Part C Organization Determinations, Appeals &amp; Grievances</b> <span class="meta">2026</span></li>
-        <li><b>Procedure Coding: Using the ICD-10-PCS</b> <span class="meta">2026</span></li>
         <li><b>Medicare Billing: CMS-1450 &amp; 837I</b> <span class="meta">2026</span></li>
-        <li><b>Diagnosis Coding: Using the ICD-10-CM</b> <span class="meta">2026</span></li>
         <li><b>Combating Medicare Parts C &amp; D Fraud, Waste &amp; Abuse</b> <span class="meta">2026</span></li>
+        <li><b>Diagnosis Coding: Using the ICD-10-CM</b> <span class="meta">2026</span></li>
+        <li><b>Procedure Coding: Using the ICD-10-PCS</b> <span class="meta">2026</span></li>
+        <li><b>Part C Organization Determinations, Appeals &amp; Grievances</b> <span class="meta">2026</span></li>
+        <li><b>Part D Coverage Determinations, Appeals &amp; Grievances</b> <span class="meta">2026</span></li>
       </ul>
     </div>
     <div class="cert-group">
