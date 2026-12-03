@@ -577,8 +577,8 @@ nav.site a[aria-current="page"]:hover, nav.site a[aria-current="page"]:focus-vis
    Facebook. Drawn at 72px for 3x screens. On every screen Tennessee is TN:
    with the home cottage leading the strip, the long form no longer fits one
    row at 736px (TN leaves ~6px; measured Dec 3, so anything added here wraps
-   it again: measure first). Under 775px the separators go too (the strip
-   fits one row from 775 up, measured to the pixel), so the strip
+   it again: measure first). At 775px and under the separators go too (the
+   strip fits one row from 776 up, measured to the pixel), so the strip
    settles into two clean rows on a phone with no stranded separators (swept
    320-1280px). Print keeps the long form. In print the email keeps its plain
    metadata colour and the plates leave with the resume. */
@@ -588,10 +588,12 @@ nav.site a[aria-current="page"]:hover, nav.site a[aria-current="page"]:focus-vis
 .contact .social a:hover img, .contact .social a:focus-visible img { transform: translateY(-1px); }
 /* Home: the cottage opens the strip, left of the email, on every page — the
    way back to the front door from anywhere. Same 24px height, lift and radius
-   as the plates; drawn 61x72 (not square), so the width follows the height.
+   as the plates; drawn 84x72 (no smoke, cropped tight: Dec 3), so it shows
+   28px wide and the width follows the height. It sits 6px closer to its own
+   divider than the strip gap: that is what keeps the strip one row at 736px.
    Its separator is .h-sep: hidden under 700px with the rest, and in print the
    house leaves with the plates, so the PDF still reads url | email. */
-.contact .home { display: inline-flex; align-items: center; line-height: 0; border-radius: 4px; }
+.contact .home { display: inline-flex; align-items: center; line-height: 0; border-radius: 4px; margin-right: -6px; }
 .contact .home img { height: 24px; width: auto; display: block; transition: transform .15s ease; }
 .contact .home:hover img, .contact .home:focus-visible img { transform: translateY(-1px); }
 .contact .st-short { display: none; }
@@ -599,7 +601,7 @@ nav.site a[aria-current="page"]:hover, nav.site a[aria-current="page"]:focus-vis
   .contact .st-long { display: none; }
   .contact .st-short { display: inline; }
 }
-@media screen and (max-width: 774px) {
+@media screen and (max-width: 775px) {
   .contact .sep { display: none; }
 }
 @media print {
