@@ -82,8 +82,17 @@
      Prevent/Detect/Report), coding (CM, PCS), appeals (Part C, Part D)
      (Dec 3; pairs completed Dec 18).
      Not by date: every CMS line reads 2026, so date order is invisible.
+     Relay (Dec 21) also reads 2026; it sits after CMS, which leads as the
+     target lane.
      Each group is one block, so its head sits on its own
      list and the section gap separates one group from the next. */
+  /* The note: MD's letter to whoever is reading the pile. Same body-size
+     serif as the rest of the page. The skip link sits first so a phone gets
+     the way out on the first screen; it lands on What I can do. The note is
+     web voice, so print skips it and the printout stays the proof sheet. */
+  .letter .skip { margin-left: 0; align-self: flex-start; }
+  @media print { .letter { display: none; } }
+
   .titles li b { color: var(--ink); font-weight: 600; }
   .cert-group { display: flex; flex-direction: column; gap: 4px; }
 
@@ -160,7 +169,29 @@
     </nav>
   </header>
 
-  <section class="story">
+  <section class="story letter" aria-label="A note before the receipts">
+    <a class="look skip" href="#what-i-can-do">Short on time? Skip to the receipts&nbsp;↓</a>
+    <p>Listen, hey, I know you’ve probably been doing this all day. Maybe even all week. Oh, geez, all month?... Really? Dude, I’m sorry...</p>
+    <p>Reading résumé after résumé. Cover letter after cover letter. It’s probably all starting to run together, isn’t it?</p>
+    <p>And all you’re trying to do is fill a role in a department you have no control over. Heck, you might not even know what the person filling that role actually does every day beyond the job description a hiring manager handed you. Everybody’s qualified for something, right? Everybody’s looking for an opportunity. And somewhere in that pile is supposed to be the person who can actually do the job.</p>
+    <p>Oh, okay, or maybe you are the hiring manager, and you just need someone to start working through the backlog piling up on your desk. Like, yesterday would probably be good, right?</p>
+    <p>Listen, I get it. Me? I’ve been there. I’ve done it.</p>
+    <p>I’ve been on both sides of the hiring process. And I’ve spent enough time on both sides of an organizational chart to know that a job description rarely tells the whole story.</p>
+    <p>My career has taken me from customer service to factory work, where I spent twelve-hour shifts breathing through an air-supplied respirator, to industrial maintenance and manufacturing, HR and IT, administration, and eventually executive management in a niche healthcare market.</p>
+    <p>Along the way, I’ve been the new guy, the greenhorn, the apprentice, and the easy target. I’ve also been the person people came to when something needed figuring out, the one responsible for keeping things moving, and the one expected to have an answer when nobody else did.</p>
+    <p>And through all of it, I’ve tried not to forget what it felt like to be on either side of the equation.</p>
+    <p>I remember the line operators. The catcher across the table. The cleaning ladies and third-shift technicians clocking out before the sun came up. The quality technicians, interns, and auditors. The CFOs, COOs, and CEOs of small rural hospitals and healthcare organizations spanning from sea to shining sea.</p>
+    <p>I’ve worked alongside them, answered to them, learned from them, and sometimes been responsible for the decisions and tools that affected their day-to-day work.</p>
+    <p>Me? I haven’t forgotten any of them.</p>
+    <p>So, whatever brought you here, probably something in the résumé or cover letter I sent your team. Maybe it was an accomplishment. Maybe it was a qualification. Maybe you’re just trying to figure out how somebody with this many different career pathways ended up applying for a job in your pipeline.</p>
+    <p>Fair question.</p>
+    <p>I’m applying because I recognize the work, know I can do it, and understand what it takes to learn the parts I don’t already know. And, most importantly, I believe I can contribute to your organization’s goals.</p>
+    <p>Yikes. Sorry. That was the cover letter talking. Occupational hazard.</p>
+    <p>And I’m not going to pretend being willing to learn something is the same as already knowing it. Anyways, you’ve probably read enough people telling you what they can do today. And yes, I realize I just made you read a whole lot more of it. Sorry about that, too.&nbsp;😊</p>
+    <p>So, rather than ask you to take my word for it, let me show you a few things I’ve actually done.</p>
+  </section>
+
+  <section class="story" id="what-i-can-do">
     <h2 class="sec-head">What I can do</h2>
     <ul class="cando">
       <li>Rebuild the cost structure of a company that’s lost half its contracts so four people can win bids the big-box competitors can’t profit from. <a class="look" href="tools/finance-strategy.html#pro-forma">Take a look&nbsp;→</a></li>
@@ -235,6 +266,12 @@
         <li><b>Procedure Coding: Using the ICD-10-PCS</b> <span class="meta">2026</span></li>
         <li><b>Part C Organization Determinations, Appeals &amp; Grievances</b> <span class="meta">2026</span></li>
         <li><b>Part D Coverage Determinations, Appeals &amp; Grievances</b> <span class="meta">2026</span></li>
+      </ul>
+    </div>
+    <div class="cert-group">
+      <h3 class="group-head">Relay</h3>
+      <ul class="titles">
+        <li><b>Banking Partner Certification</b> <span class="meta">2026</span></li>
       </ul>
     </div>
     <div class="cert-group">
